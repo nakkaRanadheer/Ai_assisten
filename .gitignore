@@ -3,6 +3,7 @@ node_modules/
 dist-electron/
 dist-server/
 out/
+release/
 .env
 .env.local
 .env*.local

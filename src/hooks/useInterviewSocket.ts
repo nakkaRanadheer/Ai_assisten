@@ -85,9 +85,23 @@ export type WsServerEvent =
       retryable: boolean;
     };
 
+function resolveWebSocketUrl(wsPort: number, wsUrl?: string): string {
+  const configured = (wsUrl || process.env.NEXT_PUBLIC_WS_URL || "").trim();
+  if (configured) {
+    return configured
+      .replace(/^http:\/\//i, "ws://")
+      .replace(/^https:\/\//i, "wss://")
+      .replace(/\/+$/, "");
+  }
+  const protocol = window.location.protocol === "https:" ? "wss" : "ws";
+  const host = window.location.hostname || "localhost";
+  return `${protocol}://${host}:${wsPort}`;
+}
+
 export function useInterviewSocket(
   wsPort: number,
-  onEvent: (event: WsServerEvent) => void
+  onEvent: (event: WsServerEvent) => void,
+  wsUrl?: string
 ) {
   const [status, setStatus] = useState<WsConnectionState>("connecting");
   const [capabilities, setCapabilities] = useState<WsCapabilities | null>(null);
@@ -108,9 +122,7 @@ export function useInterviewSocket(
 
     const connect = () => {
       if (disposedRef.current) return;
-      const protocol = window.location.protocol === "https:" ? "wss" : "ws";
-      const host = window.location.hostname || "localhost";
-      const url = `${protocol}://${host}:${wsPort}`;
+      const url = resolveWebSocketUrl(wsPort, wsUrl);
 
       try {
         const ws = new WebSocket(url);
@@ -177,7 +189,7 @@ export function useInterviewSocket(
         wsRef.current = null;
       }
     };
-  }, [wsPort]);
+  }, [wsPort, wsUrl]);
 
   const sendRaw = useCallback((payload: Record<string, unknown>): boolean => {
     const ws = wsRef.current;

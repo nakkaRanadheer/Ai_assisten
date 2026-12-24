@@ -60,6 +60,10 @@ export async function GET(): Promise<NextResponse<ServerProviderStatus>> {
       model: process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite",
     },
     wsPort: Number(process.env.PARIKIT_WS_PORT || process.env.WS_PORT || 3001),
+    wsUrl:
+      process.env.PARIKIT_WS_URL?.trim() ||
+      process.env.NEXT_PUBLIC_WS_URL?.trim() ||
+      undefined,
     defaultProvider,
   });
 }

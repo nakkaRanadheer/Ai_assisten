@@ -509,7 +509,7 @@ export function ChatApp() {
   );
 
   const wsPort = serverStatus?.wsPort || 3001;
-  const socket = useInterviewSocket(wsPort, handleWsEvent);
+  const socket = useInterviewSocket(wsPort, handleWsEvent, serverStatus?.wsUrl);
 
   const hasDeepgramStt = Boolean(
     voiceSettings.sttApiKey.trim() ||

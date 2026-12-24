@@ -97,6 +97,7 @@ export interface ServerProviderStatus {
   whisperStt: { configured: boolean; model: string };
   geminiStt: { configured: boolean; model: string };
   wsPort: number;
+  wsUrl?: string;
   defaultProvider: ProviderId;
 }
 

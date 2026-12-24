@@ -31,8 +31,40 @@ export interface DesktopState {
   platform: NodeJS.Platform;
 }
 
-const APP_URL = process.env.PARIKIT_URL || "http://localhost:3000";
 const IS_DEV = process.env.PARIKIT_DEV === "1";
+
+function resolveAppUrl(): string {
+  const envUrl = process.env.PARIKIT_URL?.trim();
+  if (envUrl) return envUrl;
+
+  if (!IS_DEV) {
+    const candidates = [
+      path.join(process.resourcesPath, "app-config.json"),
+      path.join(__dirname, "..", "electron", "app-config.json"),
+    ];
+    for (const file of candidates) {
+      try {
+        if (!fs.existsSync(file)) continue;
+        const raw = JSON.parse(fs.readFileSync(file, "utf8")) as {
+          appUrl?: string;
+        };
+        const candidate = raw.appUrl?.trim();
+        if (candidate && /^https?:\/\//i.test(candidate)) {
+          return candidate.replace(/\/+$/, "");
+        }
+      } catch {
+        // Ignore malformed config and fall through
+      }
+    }
+  }
+
+  return "http://localhost:3000";
+}
+
+const APP_URL = resolveAppUrl();
+const IS_PLACEHOLDER_URL =
+  app.isPackaged &&
+  (/YOUR_VERCEL_APP/i.test(APP_URL) || APP_URL === "http://localhost:3000");
 
 const OPACITY_STEPS = [0.96, 0.82, 0.65, 0.45];
 const DEFAULT_WIDTH = 460;
@@ -524,7 +556,23 @@ function createWindow(): void {
     }
   });
 
-  void mainWindow.loadURL(APP_URL);
+  if (IS_PLACEHOLDER_URL) {
+    const message = encodeURIComponent(
+      "No Vercel URL is configured yet. Set appUrl in electron/app-config.json (or PARIKIT_URL) and rebuild the desktop installer."
+    );
+    void mainWindow.loadURL(
+      `data:text/html;charset=utf-8,${encodeURIComponent(`<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Parikit AI Setup</title></head>
+  <body style="font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;padding:28px;line-height:1.5;">
+    <h2 style="margin:0 0 8px;">Parikit AI</h2>
+    <p style="margin:0;color:#94a3b8;">${decodeURIComponent(message)}</p>
+  </body>
+</html>`)}`
+    );
+  } else {
+    void mainWindow.loadURL(APP_URL);
+  }
 
   if (IS_DEV && process.env.PARIKIT_DEVTOOLS === "1") {
     mainWindow.webContents.openDevTools({ mode: "detach" });
