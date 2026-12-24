@@ -1,0 +1,42 @@
+{
+  "name": "parikit-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI Real-Time Voice Interview Assistant built with Electron, React/Next.js, Node.js WebSocket, STT, and OpenAI",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "electron:compile": "tsc -p tsconfig.electron.json",
+    "server:compile": "tsc -p tsconfig.server.json",
+    "ws:start": "node dist-server/ws-server.js",
+    "electron:dev": "npm run electron:compile && npm run server:compile && concurrently -k -n next,ws,electron \"next dev -p 3000\" \"node dist-server/ws-server.js\" \"wait-on tcp:3000 tcp:3001 && cross-env PARIKIT_DEV=1 electron .\"",
+    "electron:start": "npm run electron:compile && npm run server:compile && npm run build && concurrently -k -n next,ws,electron \"next start -p 3000\" \"node dist-server/ws-server.js\" \"wait-on tcp:3000 tcp:3001 && electron .\""
+  },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^9.0.3",
+    "remark-gfm": "^4.0.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/ws": "^8.18.2",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^35.0.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "wait-on": "^8.0.2"
+  }
+}

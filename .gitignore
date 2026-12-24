@@ -1,0 +1,12 @@
+node_modules/
+.next/
+dist-electron/
+dist-server/
+out/
+.env
+.env.local
+.env*.local
+*.log
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
