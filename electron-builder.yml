@@ -35,6 +35,17 @@ mac:
         - x64
   category: public.app-category.productivity
 
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  category: Utility
+  maintainer: Ranadheer Nakka <ranadheer8688@gmail.com>
+
 publish:
   provider: github
   owner: nakkaRanadheer

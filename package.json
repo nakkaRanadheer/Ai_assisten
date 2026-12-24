@@ -1,8 +1,10 @@
 {
   "name": "parikit-ai",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "AI Real-Time Voice Interview Assistant built with Electron, React/Next.js, Node.js WebSocket, STT, and OpenAI",
+  "author": "Ranadheer Nakka <ranadheer8688@gmail.com>",
+  "homepage": "https://github.com/nakkaRanadheer/Ai_assisten",
   "main": "dist-electron/main.js",
   "scripts": {
     "dev": "next dev -p 3000",
@@ -18,7 +20,8 @@
     "desktop:pack": "npm run electron:compile && electron-builder --dir",
     "desktop:build": "npm run electron:compile && electron-builder",
     "desktop:build:win": "npm run electron:compile && electron-builder --win",
-    "desktop:build:mac": "npm run electron:compile && electron-builder --mac"
+    "desktop:build:mac": "npm run electron:compile && electron-builder --mac",
+    "desktop:build:linux": "npm run electron:compile && electron-builder --linux"
   },
   "dependencies": {
     "lucide-react": "^0.475.0",

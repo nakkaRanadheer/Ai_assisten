@@ -28,6 +28,12 @@ jobs:
             platform_flag: --mac
             artifact_name: parikit-ai-macos
             artifact_glob: release/*.dmg
+          - os: ubuntu-latest
+            platform_flag: --linux
+            artifact_name: parikit-ai-linux
+            artifact_glob: |
+              release/*.AppImage
+              release/*.deb
 
     runs-on: ${{ matrix.os }}
 
