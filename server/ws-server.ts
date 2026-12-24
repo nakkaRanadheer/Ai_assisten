@@ -1,3 +1,4 @@
+import http from "http";
 import { WebSocket, WebSocketServer } from "ws";
 import { loadEnv } from "./env";
 import { analyzeQuestionWithLLM, streamAnswer } from "./llm";
@@ -20,7 +21,9 @@ import {
 
 loadEnv();
 
-const PORT = Number(process.env.PARIKIT_WS_PORT || process.env.WS_PORT || 3001);
+const PORT = Number(
+  process.env.PORT || process.env.PARIKIT_WS_PORT || process.env.WS_PORT || 3001
+);
 
 function getCapabilities() {
   const openai = Boolean(process.env.OPENAI_API_KEY?.trim());
@@ -243,9 +246,30 @@ async function processQuestionPipeline(opts: {
   }
 }
 
-const wss = new WebSocketServer({ port: PORT });
+const httpServer = http.createServer((req, res) => {
+  const reqUrl = (req.url || "/").split("?")[0];
+  if (reqUrl === "/" || reqUrl === "/health") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(
+      JSON.stringify({
+        status: "ok",
+        service: "parikit-ws",
+        capabilities: getCapabilities(),
+      })
+    );
+    return;
+  }
+  res.writeHead(404, { "Content-Type": "application/json" });
+  res.end(JSON.stringify({ error: "Not found" }));
+});
 
-console.log(`[Parikit WS] Real-time interview WebSocket server listening on ws://localhost:${PORT}`);
+const wss = new WebSocketServer({ server: httpServer });
+
+httpServer.listen(PORT, "0.0.0.0", () => {
+  console.log(
+    `[Parikit WS] Real-time interview WebSocket server listening on ws://0.0.0.0:${PORT}`
+  );
+});
 
 wss.on("connection", (ws: WebSocket) => {
   const deduplicator = new QuestionDeduplicator();
@@ -425,9 +449,11 @@ wss.on("connection", (ws: WebSocket) => {
   });
 });
 
-process.on("SIGINT", () => {
-  wss.close(() => process.exit(0));
-});
-process.on("SIGTERM", () => {
-  wss.close(() => process.exit(0));
-});
+function shutdown(): void {
+  wss.close(() => {
+    httpServer.close(() => process.exit(0));
+  });
+}
+
+process.on("SIGINT", shutdown);
+process.on("SIGTERM", shutdown);
