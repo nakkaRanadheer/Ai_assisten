@@ -6,6 +6,7 @@ import {
   ImagePlus,
   Info,
   Mic,
+  Plus,
   Send,
   ShieldCheck,
   Square,
@@ -772,12 +773,20 @@ export function ChatApp() {
     }
     stopSpeech();
     socket.resetDedupe();
-    const fresh = createEmptyThread();
-    setThreads((prev) => [fresh, ...prev]);
-    setActiveId(fresh.id);
+    setInput("");
+    setAttachments([]);
     setHistoryOpen(false);
     setError(null);
     setPipelineStatus(null);
+
+    const current = threadsRef.current.find((t) => t.id === activeIdRef.current);
+    if (current && current.messages.length === 0) {
+      return;
+    }
+
+    const fresh = createEmptyThread();
+    setThreads((prev) => [fresh, ...prev]);
+    setActiveId(fresh.id);
   };
 
   const handleDeleteThread = (id: string) => {
@@ -1205,6 +1214,16 @@ export function ChatApp() {
                   <X className="h-3.5 w-3.5" />
                 </button>
               </div>
+              <div className="border-b border-slate-800/70 p-2">
+                <button
+                  type="button"
+                  onClick={handleNewChat}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-emerald-500/35 bg-emerald-500/15 px-3 py-2 text-xs font-medium text-emerald-200 transition hover:bg-emerald-500/25"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>New Chat</span>
+                </button>
+              </div>
               <div className="flex-1 space-y-1 overflow-y-auto p-2">
                 {threads.map((t) => (
                   <div
@@ -1463,11 +1482,16 @@ export function ChatApp() {
               )}
             </div>
 
-            <div className="mt-1.5 flex items-center justify-between px-1 text-[10px] text-slate-500">
-              <span className="truncate font-mono">
+            <div className="mt-1.5 flex items-center justify-between gap-2 px-1 text-[10px] text-slate-500">
+              <span className="min-w-0 truncate font-mono">
                 {settings.provider} · {settings.model}
               </span>
-              <span>Ctrl+Shift+Space overlay · Ctrl+Shift+V mic</span>
+              <span className="shrink-0 whitespace-nowrap">
+                <span className="hidden min-[440px]:inline">
+                  Ctrl+Shift+Space overlay · Ctrl+Shift+V mic
+                </span>
+                <span className="min-[440px]:hidden">Ctrl+Shift+V mic</span>
+              </span>
             </div>
           </footer>
         )}
