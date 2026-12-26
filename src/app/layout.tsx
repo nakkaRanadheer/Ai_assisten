@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Parikit AI — Voice Interview Assistant",
+  title: "Interview Assist App — Voice Interview Assistant",
   description:
     "Real-time AI voice interview assistant built with Electron, React/Next.js, Node.js WebSocket, STT, and OpenAI.",
 };

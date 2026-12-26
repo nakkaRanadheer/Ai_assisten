@@ -1,6 +1,6 @@
-appId: com.parikit.ai
-productName: Parikit AI
-copyright: Copyright © 2026 Parikit AI
+appId: com.interviewassist.app
+productName: Interview Assist App
+copyright: Copyright © 2026 Interview Assist App
 
 directories:
   output: release

@@ -548,7 +548,7 @@ export function buildAnswerSystemPrompt(
 
   const baseRole =
     customPrompt?.trim() ||
-    "You are Parikit AI, a real-time voice interview assistant. Help the candidate respond accurately, naturally, and confidently.";
+    "You are Interview Assist App, a real-time voice interview assistant. Help the candidate respond accurately, naturally, and confidently.";
 
   const continuityGuidance = analysis.isFollowUp
     ? [
