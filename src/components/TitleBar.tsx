@@ -77,7 +77,7 @@ export function TitleBar({
           )}
         </div>
         <span className="truncate text-xs font-semibold tracking-wide text-slate-100">
-          Parikit AI
+          Interview Assist App
         </span>
 
         {desktop ? (
@@ -257,7 +257,7 @@ export function TitleBar({
             <button
               type="button"
               onClick={onClose}
-              title="Quit Parikit AI"
+              title="Quit Interview Assist App"
               className="rounded-md p-1.5 text-slate-400 transition hover:bg-rose-500/20 hover:text-rose-300"
             >
               <X className="h-3.5 w-3.5" />

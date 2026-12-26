@@ -229,8 +229,8 @@ function setContentProtection(enabled: boolean): DesktopState {
     tray.setImage(createTrayIcon());
     tray.setToolTip(
       enabled
-        ? "Parikit AI — Hidden from screen share"
-        : "Parikit AI — Visible on screen share"
+        ? "Interview Assist App — Hidden from screen share"
+        : "Interview Assist App — Visible on screen share"
     );
   }
   broadcastState();
@@ -404,7 +404,7 @@ function updateTrayMenu(): void {
     },
     { type: "separator" },
     {
-      label: "Quit Parikit AI",
+      label: "Quit Interview Assist App",
       click: () => app.quit(),
     },
   ]);
@@ -414,7 +414,7 @@ function updateTrayMenu(): void {
 
 function createTray(): void {
   tray = new Tray(createTrayIcon());
-  tray.setToolTip("Parikit AI — Hidden from screen share");
+  tray.setToolTip("Interview Assist App — Hidden from screen share");
   tray.on("click", () => toggleVisibility());
   updateTrayMenu();
 }
@@ -563,9 +563,9 @@ function createWindow(): void {
     void mainWindow.loadURL(
       `data:text/html;charset=utf-8,${encodeURIComponent(`<!doctype html>
 <html>
-  <head><meta charset="utf-8"><title>Parikit AI Setup</title></head>
+  <head><meta charset="utf-8"><title>Interview Assist App Setup</title></head>
   <body style="font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;padding:28px;line-height:1.5;">
-    <h2 style="margin:0 0 8px;">Parikit AI</h2>
+    <h2 style="margin:0 0 8px;">Interview Assist App</h2>
     <p style="margin:0;color:#94a3b8;">${decodeURIComponent(message)}</p>
   </body>
 </html>`)}`

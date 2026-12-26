@@ -115,7 +115,7 @@ export interface ChatRequestBody {
 }
 
 export const DEFAULT_SYSTEM_PROMPT =
-  "You are Parikit AI, a real-time voice interview assistant. Give accurate, confident, natural answers tailored to software engineering and behavioral interviews.";
+  "You are Interview Assist App, a real-time voice interview assistant. Give accurate, confident, natural answers tailored to software engineering and behavioral interviews.";
 
 export const DEFAULT_VOICE_SETTINGS: VoiceSettings = {
   sttEngine: "auto",

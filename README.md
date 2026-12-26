@@ -1,4 +1,4 @@
-# Parikit AI — Real-Time Voice Interview Assistant
+# Interview Assist App — Real-Time Voice Interview Assistant
 
 A lightweight, floating AI desktop interview assistant built with **Electron.js**, **React.js / Next.js**, **Node.js + WebSocket (`ws`)**, **real-time Speech-to-Text**, and **OpenAI API** (with optional Gemini & local Ollama support).
 

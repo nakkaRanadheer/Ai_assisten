@@ -1,5 +1,5 @@
 {
-  "name": "parikit-ai",
+  "name": "interview-assist-app",
   "version": "0.1.2",
   "private": true,
   "description": "AI Real-Time Voice Interview Assistant built with Electron, React/Next.js, Node.js WebSocket, STT, and OpenAI",
