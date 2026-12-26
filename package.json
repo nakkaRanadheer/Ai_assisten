@@ -1,6 +1,6 @@
 {
   "name": "interview-assist-app",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "AI Real-Time Voice Interview Assistant built with Electron, React/Next.js, Node.js WebSocket, STT, and OpenAI",
   "author": "Ranadheer Nakka <ranadheer8688@gmail.com>",
