@@ -74,9 +74,21 @@ jobs:
           path: ${{ matrix.artifact_glob }}
           if-no-files-found: error
 
-      - name: Attach installer to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all installer artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist-artifacts
+          merge-multiple: true
+
+      - name: Attach all installers to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: ${{ matrix.artifact_glob }}
+          files: dist-artifacts/*
           generate_release_notes: true
